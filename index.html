@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Game</title>
+  <style>
+    body {
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    #counter {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    #clickButton {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: none;
+      background-color: red;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    #clickButton:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div id="counter">0</div>
+  <button id="clickButton">Click here</button>
+
+  <script>
+    let count = parseInt(localStorage.getItem("clickCount")) || 0;
+    const counter = document.getElementById("counter");
+    const button = document.getElementById("clickButton");
+
+    function formatNumber(num) {
+      if (num >= 1_000_000) {
+        return (num / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
+      } else if (num >= 1_000) {
+        return (num / 1_000).toFixed(1).replace(/\.0$/, "") + "K";
+      }
+      return num;
+    }
+
+    // Zet de startwaarden bij het laden
+    counter.textContent = formatNumber(count);
+    if (count > 0) {
+      button.textContent = ""; // "Click here" weghalen als er al eerder is geklikt
+    }
+
+    button.addEventListener("click", () => {
+      if (count === 0) {
+        button.textContent = ""; // verwijder "Click here" na eerste klik
+      }
+      count++;
+      localStorage.setItem("clickCount", count); // sla de score op
+      counter.textContent = formatNumber(count);
+    });
+  </script>
+</body>
+</html>
